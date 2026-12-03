@@ -1,0 +1,42 @@
+name: Veroeffentlichen 1.1.1
+# Veroeffentlicht den Entwurf v1.1.1 am Montag, 7.12.2026, gegen 12 Uhr (deutsche Zeit).
+# Von Hand gestartet ("Run workflow") wird ohne Haken nur geprueft, nichts veroeffentlicht.
+on:
+  schedule:
+    - cron: "7 11 7 12 *"
+    - cron: "37 12 7 12 *"
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Jetzt wirklich veroeffentlichen"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: v1.1.1
+      PUBLISH: ${{ github.event_name == 'schedule' || inputs.publish == true }}
+    steps:
+      - name: Entwurf pruefen und veroeffentlichen
+        run: |
+          set -euo pipefail
+          draft="$(gh release view "$TAG" --json isDraft --jq .isDraft)"
+          if [ "$draft" != "true" ]; then echo "Schon veroeffentlicht, nichts zu tun."; exit 0; fi
+          gh release download "$TAG" --dir files
+          cd files
+          test "$(ls | wc -l)" -eq 4
+          cat > ../sums <<'SUMS'
+          b5f91a49c2ee6c7c4afc3181989d8d674b56821400d24e93ef8947fa73c35aec  Level-Checker.dmg
+          ba366ba85abb28e0fab0935e3707f82594bce7954021e24a03197c21eddd307c  Level-Checker.zip
+          435f5ca727f44934b42dc32b898af8d7e1f1cbc104c225ce11d07d768cd0ad3b  Level-Checker-1.1.1.zip
+          3263097c09874b1db371b2b65c3bb954e9d7b75f0fd24af2e9d598ad6461b7ed  appcast.xml
+          SUMS
+          sha256sum -c ../sums
+          if [ "$PUBLISH" != "true" ]; then echo "Nur geprueft, nichts veroeffentlicht."; exit 0; fi
+          gh release edit "$TAG" --draft=false --latest
+          echo "Veroeffentlicht."
