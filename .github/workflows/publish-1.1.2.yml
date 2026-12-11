@@ -1,0 +1,42 @@
+name: Veroeffentlichen 1.1.2
+# Ersatzlauf: Hauptweg ist die Claude-Aufgabe auf dem Mac am 17.12.2026 um 8:00 (deutsche Zeit).
+# Von Hand gestartet ("Run workflow") wird ohne Haken nur geprueft, nichts veroeffentlicht.
+on:
+  schedule:
+    - cron: "7 7 17 12 *"
+    - cron: "37 7 17 12 *"
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Jetzt wirklich veroeffentlichen"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: v1.1.2
+      PUBLISH: ${{ github.event_name == 'schedule' || inputs.publish == true }}
+    steps:
+      - name: Entwurf pruefen und veroeffentlichen
+        run: |
+          set -euo pipefail
+          draft="$(gh release view "$TAG" --json isDraft --jq .isDraft)"
+          if [ "$draft" != "true" ]; then echo "Schon veroeffentlicht, nichts zu tun."; exit 0; fi
+          gh release download "$TAG" --dir files
+          cd files
+          test "$(ls | wc -l)" -eq 4
+          cat > ../sums <<'SUMS'
+          2519a5bc04a3ded1d22962279e948cc8380b4c4ce0ac6b3511d5943221bd8b5b  Level-Checker.dmg
+          d59d77140be8b95014de9ae146e7dc17eaa8f0b9b383a297074670fd8ea30d03  Level-Checker.zip
+          6d2510f0c139f490222c183588a216c6ad9ce8a4a3e625a302440abe3cba2dae  appcast.xml
+          36c3275d4b66898aa5b0886aa3baf935121d6a925cd1dfc9b73b317f20c239fc  Level-Checker-1.1.2.zip
+          SUMS
+          sha256sum -c ../sums
+          if [ "$PUBLISH" != "true" ]; then echo "Nur geprueft, nichts veroeffentlicht."; exit 0; fi
+          gh release edit "$TAG" --draft=false --latest
+          echo "Veroeffentlicht."
