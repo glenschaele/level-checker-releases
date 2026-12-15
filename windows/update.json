@@ -1,0 +1,8 @@
+{
+ "version": "1.2.0",
+ "url": "https://github.com/glenschaele/level-checker-releases/releases/download/windows/Level-Checker-Windows-Update.zip",
+ "sha256": "eef2ff36d4b50a71b519254202c04ed401c666d3f999751033085625584a1d38",
+ "signature": "NRPBf0QgYN0yJ6XF9OKdeMIVFmh5Z2mgPsdSIqcmoYC0OCL/I7ZduD0kmgz/2WXk2aHl8npnHyRiVK+4vsQGCQ==",
+ "notesDe": "Neu: Version für Windows 11 mit Video-Ausgabe, Protokollen, Markern und Auto-Update.",
+ "notesEn": "New: Windows 11 version with video output, reports, markers and automatic updates."
+}
