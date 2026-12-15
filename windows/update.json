@@ -1,8 +1,8 @@
 {
- "version": "1.2.0",
+ "version": "1.2.1",
  "url": "https://github.com/glenschaele/level-checker-releases/releases/download/windows/Level-Checker-Windows-Update.zip",
- "sha256": "f451116126dc599d5486b49a80aab418344efae7bf03a5926e3a64d148cefd9e",
- "signature": "5TbSrgoVAAqhBJzw2gpWQ6pqxx+lMizhG39Ox3I2WeZC+HgyhPDAaexxlI2160n5QnnstiklwMDx9wJaIUoSCg==",
- "notesDe": "Neu: Version für Windows 11 mit Video-Ausgabe, Protokollen, Markern und Auto-Update.",
- "notesEn": "New: Windows 11 version with video output, reports, markers and automatic updates."
+ "sha256": "f72cb7395c62dc6fa055b6f6f7a007152360a574ba04394eaebb6a73cdacd299",
+ "signature": "L6QH1EjTQdJCUPq2MO89c13p8DZavDy4ebZc4+ohPn1x297FjUZX/PVrAsXN+xXa7cv8ZoV+FcbP77SuUwgkCA==",
+ "notesDe": "Neuer eigener Audio-Player: ruhige Wiedergabe, Leertaste zuverlässig\nLogo und Programm-Icon korrigiert\nErststart ohne vorbelegte Favoriten",
+ "notesEn": "New built-in audio player: smooth playback, reliable space bar\nFixed logo and app icon\nNo preset favorites on first launch"
 }
