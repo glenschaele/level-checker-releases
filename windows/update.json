@@ -1,8 +1,8 @@
 {
- "version": "1.2.2",
+ "version": "1.2.3",
  "url": "https://github.com/glenschaele/level-checker-releases/releases/download/windows/Level-Checker-Windows-Update.zip",
- "sha256": "2e3015dd2aa72ead098b646983a8083f8bfc145abaf6e4619f875519e9774bc9",
- "signature": "4jyWBV0a8JttWy2qs3gRW2YooPxsMl1GY7EwODseRN1ZQAKmSrbRzvL80FpKbDApFkZZKwogQqSuCCmYbUHpAw==",
- "notesDe": "Play/Pause-Knopf reagiert auch beim Klick auf das Symbol\nKorrigieren wieder möglich, wenn die korrigierte Datei gelöscht wurde\nEigener Audio-Player für ruhige Wiedergabe",
- "notesEn": "Play/Pause button also works when clicking the icon\nAdjust is available again after the corrected file was deleted\nBuilt-in audio player for smooth playback"
+ "sha256": "55d94487db78a220c8fbbca4ebd628610711d58a857515d4a19ca5e170fdb1a8",
+ "signature": "EQvinAzHPNXI7vaNrjCS305ihAHhRcdLCLxgsnECmf4RMqxNp5L4rcJFXsCkU82VmwCOf/ac3awjEeIf18FcBg==",
+ "notesDe": "Weiteres Ziel: dieselbe Datei für mehrere Lautheitsziele speichern\nDynamik Aus | S | M (Advanced View)\nExport-Schutz: Einstellungen gesperrt, Rückfrage beim Schließen, Fortschritt in der Taskleiste\nErsetzen auf Netzlaufwerken: Original kommt in den Ordner „Originale“\nNeuer Audio-Player, aufgeräumte Protokoll-Einstellungen, Clipping im Marker-Export\nHandbuch erweitert",
+ "notesEn": "Add target: save the same file for several loudness targets\nDynamics Off | S | M (Advanced View)\nExport protection: settings locked, prompt on close, progress in the taskbar\nReplace on network drives: the original goes into an “Originals” folder\nNew audio player, tidier log settings, clipping in marker export\nExtended manual"
 }
