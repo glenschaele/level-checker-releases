@@ -1,8 +1,8 @@
 {
- "version": "1.2.1",
+ "version": "1.2.2",
  "url": "https://github.com/glenschaele/level-checker-releases/releases/download/windows/Level-Checker-Windows-Update.zip",
- "sha256": "f72cb7395c62dc6fa055b6f6f7a007152360a574ba04394eaebb6a73cdacd299",
- "signature": "L6QH1EjTQdJCUPq2MO89c13p8DZavDy4ebZc4+ohPn1x297FjUZX/PVrAsXN+xXa7cv8ZoV+FcbP77SuUwgkCA==",
- "notesDe": "Neuer eigener Audio-Player: ruhige Wiedergabe, Leertaste zuverlässig\nLogo und Programm-Icon korrigiert\nErststart ohne vorbelegte Favoriten",
- "notesEn": "New built-in audio player: smooth playback, reliable space bar\nFixed logo and app icon\nNo preset favorites on first launch"
+ "sha256": "2e3015dd2aa72ead098b646983a8083f8bfc145abaf6e4619f875519e9774bc9",
+ "signature": "4jyWBV0a8JttWy2qs3gRW2YooPxsMl1GY7EwODseRN1ZQAKmSrbRzvL80FpKbDApFkZZKwogQqSuCCmYbUHpAw==",
+ "notesDe": "Play/Pause-Knopf reagiert auch beim Klick auf das Symbol\nKorrigieren wieder möglich, wenn die korrigierte Datei gelöscht wurde\nEigener Audio-Player für ruhige Wiedergabe",
+ "notesEn": "Play/Pause button also works when clicking the icon\nAdjust is available again after the corrected file was deleted\nBuilt-in audio player for smooth playback"
 }
