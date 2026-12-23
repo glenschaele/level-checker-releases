@@ -1,0 +1,61 @@
+name: Veroeffentlichen 1.2
+# Termin: 28.12.2026, 9:00 Uhr deutsche Zeit (08:00 UTC). GitHub-Starts koennen ausfallen oder spaet kommen,
+# darum mehrere: fruehe warten bis 08:00 UTC, spaete veroeffentlichen sofort.
+# Zweiter Weg: Claude-Aufgabe auf dem Mac. Von Hand gestartet ohne Haken wird nur geprueft.
+on:
+  schedule:
+    - cron: "17 4 28 12 *"
+    - cron: "43 5 28 12 *"
+    - cron: "13 6 28 12 *"
+    - cron: "47 6 28 12 *"
+    - cron: "19 7 28 12 *"
+    - cron: "49 7 28 12 *"
+    - cron: "11 8 28 12 *"
+    - cron: "41 8 28 12 *"
+    - cron: "23 10 28 12 *"
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Jetzt wirklich veroeffentlichen"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: publish-1-2
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: v1.2
+      PUBLISH: ${{ github.event_name == 'schedule' || inputs.publish == true }}
+    steps:
+      - name: Entwurf pruefen und veroeffentlichen
+        run: |
+          set -euo pipefail
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ] && [ "$(date -u +%F)" != "2026-12-28" ]; then
+            echo "Nicht der Termin, nichts zu tun."; exit 0
+          fi
+          draft="$(gh release view "$TAG" --json isDraft --jq .isDraft)"
+          if [ "$draft" != "true" ]; then echo "Schon veroeffentlicht, nichts zu tun."; exit 0; fi
+          gh release download "$TAG" --dir files
+          cd files
+          test "$(ls | wc -l)" -eq 4
+          cat > ../sums <<'SUMS'
+          9456a7c7593a990b20a3197fb4483882ec9848b23602959664979f69faf84f0f  Level-Checker.dmg
+          31665c06820cd324b875f256758d1aeb3af4c9dfdd60fb2505eafd65c17412df  Level-Checker.zip
+          f18c7aa6c3c13020fc61acfa16fe207cf3ce6d361365180f4602048d5873d6e3  Level-Checker-1.2.zip
+          7a8f0e220ec63fb0d579d82e89c876ae406725d7ec7c12e86815e419aaa40d28  appcast.xml
+          SUMS
+          sha256sum -c ../sums
+          if [ "$PUBLISH" != "true" ]; then echo "Nur geprueft, nichts veroeffentlicht."; exit 0; fi
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
+            wait=$(( $(date -u -d "2026-12-28 08:00" +%s) - $(date -u +%s) ))
+            if [ "$wait" -gt 0 ]; then echo "Warte $wait s"; sleep "$wait"; fi
+            if [ "$(gh release view "$TAG" --json isDraft --jq .isDraft)" != "true" ]; then echo "Schon veroeffentlicht."; exit 0; fi
+          fi
+          gh release edit "$TAG" --draft=false --latest
+          echo "Veroeffentlicht."
