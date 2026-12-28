@@ -1,8 +1,8 @@
 {
- "version": "1.2.3",
+ "version": "1.3.0",
  "url": "https://github.com/glenschaele/level-checker-releases/releases/download/windows/Level-Checker-Windows-Update.zip",
- "sha256": "55d94487db78a220c8fbbca4ebd628610711d58a857515d4a19ca5e170fdb1a8",
- "signature": "EQvinAzHPNXI7vaNrjCS305ihAHhRcdLCLxgsnECmf4RMqxNp5L4rcJFXsCkU82VmwCOf/ac3awjEeIf18FcBg==",
- "notesDe": "Weiteres Ziel: dieselbe Datei für mehrere Lautheitsziele speichern\nDynamik Aus | S | M (Advanced View)\nExport-Schutz: Einstellungen gesperrt, Rückfrage beim Schließen, Fortschritt in der Taskleiste\nErsetzen auf Netzlaufwerken: Original kommt in den Ordner „Originale“\nNeuer Audio-Player, aufgeräumte Protokoll-Einstellungen, Clipping im Marker-Export\nHandbuch erweitert",
- "notesEn": "Add target: save the same file for several loudness targets\nDynamics Off | S | M (Advanced View)\nExport protection: settings locked, prompt on close, progress in the taskbar\nReplace on network drives: the original goes into an “Originals” folder\nNew audio player, tidier log settings, clipping in marker export\nExtended manual"
+ "sha256": "ce575251c71cda9ad3a974f7c47ca8701875d34b3fa2c6ab3d81f3b942dd7db2",
+ "signature": "kKrGiW+hw8Lf+29LoRKb9+c1ZPVtRSQlq8FbvEZsa+IDIkXiTrdvOTv0aQN9bxxwlsTfnq5UE92lYqPg8idhCg==",
+ "notesDe": "Level Checker für Windows ist jetzt Essential\nAufgeräumte Oberfläche und Preset-Suche\nLUFS oder RMS direkt in der ersten Kachel\nBesserer Lautheitsverlauf mit ziehbarer Ziellinie\nFehler bei Leertaste und Schließen behoben",
+ "notesEn": "Level Checker for Windows is now Essential\nCleaner interface and preset search\nLUFS or RMS right in the first tile\nBetter loudness timeline with a draggable target line\nFixed the space bar and closing the window"
 }
